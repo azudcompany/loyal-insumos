@@ -435,6 +435,26 @@ body.cart-open .drawer{transform:none}
 .pro>img{transform:scale(1.25);will-change:transform}
 @media(prefers-reduced-motion:reduce){.rv{filter:none}.mq-track{transform:none!important}.intro{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+.csim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:40px}
+.csim .sl{font-size:14px;color:var(--mut-l);font-weight:600}
+.csim .sl b{color:var(--ink);font-size:18px;margin-left:8px}
+.csim input[type=range]{width:100%;margin:14px 0 22px;accent-color:var(--ink)}
+.csim .sout{display:grid;gap:14px}
+.csim .sout div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line-l);padding-bottom:12px;font-size:14px;color:var(--mut-l)}
+.csim .sout b{color:var(--ink);font-size:16px}
+.mcard{position:relative;aspect-ratio:1.586;border-radius:20px;overflow:hidden;background:var(--ink);box-shadow:0 30px 60px -28px rgba(12,12,11,.45);transform-style:preserve-3d;transition:transform .15s;max-width:500px;width:100%;margin-left:auto}
+.mcard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-35deg,transparent 0 46px,rgba(255,229,0,.09) 46px 60px)}
+.mcard::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at var(--mx,30%) var(--my,20%),rgba(255,255,255,.22),transparent 60%);mix-blend-mode:overlay;pointer-events:none}
+.mcard .in{position:absolute;inset:0;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.mcard .r1{display:flex;justify-content:space-between;align-items:center}
+.mcard .r1 img{height:30px;width:auto}
+.mcard .lvl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--y);color:var(--ink);padding:6px 10px;border-radius:4px}
+.mcard .pts{font-size:clamp(40px,6vw,60px);font-weight:800;line-height:1;color:var(--y)}
+.mcard .pts small{font-size:14px;color:var(--mut-d);margin-left:8px;font-weight:700}
+.mcard .bar{height:8px;border-radius:4px;background:#2a2a2a;overflow:hidden;margin-top:12px}
+.mcard .bar i{display:block;height:100%;width:0;background:var(--y);transition:width .5s}
+.mcard .r3{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mut-d);margin-top:8px}
+@media(max-width:760px){.csim{grid-template-columns:1fr}.mcard{margin:0 auto}}
 </style>
 </head>
 <body>
@@ -625,6 +645,26 @@ body.cart-open .drawer{transform:none}
         <ul><li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>5% en toda la tienda</li><li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Doble chance en sorteos</li><li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Preventa de lanzamientos</li></ul></div>
       <div class="tier top"><div class="lv"><h3>Maestro</h3><span class="pct">10% off</span></div><p class="need num">Desde 4.000 puntos</p>
         <ul><li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>10% en toda la tienda</li><li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Triple chance en sorteos</li><li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Envío prioritario</li></ul></div>
+    </div>
+    <div class="csim rv">
+      <div>
+        <label class="sl" for="spend">Si comprás por mes <b id="spendV">$120.000</b></label>
+        <input type="range" id="spend" min="20000" max="500000" step="10000" value="120000">
+        <div class="sout">
+          <div><span>Puntos por mes</span><b id="ptsM">1.200</b></div>
+          <div><span>En 3 meses llegás a</span><b id="lvl3">Barbero</b></div>
+        </div>
+      </div>
+      <div class="mcard" id="mcard" aria-label="Tarjeta de socio del Club Loyal">
+        <div class="in">
+          <div class="r1"><img src="img/logo-t.png" alt="Loyal" width="89" height="30"><span class="lvl" id="cLvl">Barbero</span></div>
+          <div>
+            <div class="pts"><span id="cPts">3.600</span><small>puntos</small></div>
+            <div class="bar"><i id="cBar"></i></div>
+            <div class="r3"><span>Tu cuenta Loyal</span><span id="cNext">Faltan 400 para Maestro</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -918,6 +958,30 @@ if(!reduce){
     requestAnimationFrame(fx)})();
 }
 }
+
+/* Club Loyal: simulador y tarjeta de socio */
+(()=>{
+  const q=s=>document.querySelector(s);
+  const LV=[['Aprendiz',0],['Barbero',1500],['Maestro',4000]];
+  const lvOf=pt=>pt>=4000?2:pt>=1500?1:0;
+  const fmt=n=>n.toLocaleString('es-AR');
+  const sp=q('#spend'),mc=q('#mcard');
+  if(!sp||!mc)return;
+  function club(){
+    const spend=+sp.value,ptsM=Math.floor(spend/100),p3=ptsM*3,l=lvOf(p3),nx=LV[l+1];
+    q('#spendV').textContent='$'+fmt(spend);
+    q('#ptsM').textContent=fmt(ptsM);
+    q('#lvl3').textContent=LV[l][0];
+    q('#cLvl').textContent=LV[l][0];
+    q('#cPts').textContent=fmt(p3);
+    q('#cNext').textContent=nx?`Faltan ${fmt(nx[1]-p3)} para ${nx[0]}`:'Nivel máximo';
+    q('#cBar').style.width=(nx?(p3-LV[l][1])/(nx[1]-LV[l][1])*100:100)+'%';
+  }
+  sp.addEventListener('input',club);club();
+  mc.addEventListener('pointermove',e=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=mc.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    mc.style.transform=`perspective(900px) rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg)`;mc.style.setProperty('--mx',x*100+'%');mc.style.setProperty('--my',y*100+'%');});
+  mc.addEventListener('pointerleave',()=>{mc.style.transform=''});
+})();
 </script>
 </body>
 </html>
